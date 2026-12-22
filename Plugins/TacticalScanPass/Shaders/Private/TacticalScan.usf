@@ -1,0 +1,265 @@
+// Copyright (c) 2026 Huang Jian. MIT License.
+// UE 5.9 RDG Tactical Scan Pulse + Substrate-Aware Adaptive Edge Outline + CustomStencil Highlight
+
+#include "/Engine/Private/Common.ush"
+#include "/Engine/Private/DeferredShadingCommon.ush"
+#include "/Engine/Private/ScreenPass.ush"
+
+#if SUBSTRATE_ENABLED
+#include "/Engine/Private/Substrate/Substrate.ush"
+#define NEEDS_SCENE_TEXTURES 1
+#define SCENE_TEXTURES_DISABLED 0
+#define SubstratePublicStruct SubstratePublic
+#include "/Engine/Public/SubstratePublic.ush"
+#undef SubstratePublicStruct
+#endif
+
+SCREEN_PASS_TEXTURE_VIEWPORT(Input)
+SCREEN_PASS_TEXTURE_VIEWPORT(Output)
+
+Texture2D SceneColorTexture;
+SamplerState SceneColorSampler;
+
+float3 ScanOriginTranslatedWS;
+float3 ScanOriginWSModGrid;
+
+float4 WaveColor;
+float4 EdgeColor;
+float4 StencilColor1;
+float4 StencilColor2;
+float4 StencilColor3;
+
+float CurrentRadius;
+float MaxRadius;
+float BandWidth;
+float TrailWidth;
+
+float EdgeIntensity;
+float DepthEdgeThreshold;
+float NormalEdgeThreshold;
+
+float GridSpacingCm;
+float GridIntensity;
+float MaxEdgeFadeDistance;
+float WaveHDRIntensity;
+
+uint DebugMode;
+
+float LoadLinearDepth(uint2 PixelCoord, out float OutDeviceZ)
+{
+	OutDeviceZ = SceneTexturesStruct.SceneDepthTexture.Load(int3(PixelCoord, 0)).r;
+	return ConvertFromDeviceZ(OutDeviceZ);
+}
+
+float3 LoadWorldNormalSafe(uint2 PixelCoord)
+{
+#if SUBSTRATE_ENABLED
+	return normalize(SubstratePublic_GetWorldNormal(PixelCoord) + float3(0.0, 0.0, 1e-5));
+#else
+	float2 BufferUV = (float2(PixelCoord) + 0.5) * View.BufferSizeAndInvSize.zw;
+	FGBufferData GBuffer = GetGBufferDataFromSceneTextures(BufferUV, true);
+	return GBuffer.WorldNormal;
+#endif
+}
+
+float3 GetStencilColor(uint StencilId)
+{
+	if (StencilId == 1) return StencilColor1.rgb;
+	if (StencilId == 2) return StencilColor2.rgb;
+	if (StencilId == 3) return StencilColor3.rgb;
+	return float3(0.0, 0.0, 0.0);
+}
+
+uint2 ClampScenePixel(int2 P, int2 MinP, int2 MaxP)
+{
+	return uint2(clamp(P, MinP, MaxP));
+}
+
+void MainPS(
+	noperspective float4 UVAndScreenPos : TEXCOORD0,
+	FStereoPSInput StereoInput,
+	float4 SvPosition : SV_POSITION,
+	out float4 OutColor : SV_Target0)
+{
+	StereoSetupPS(StereoInput);
+	// 1. Dynamic-resolution / TSR safe UV mapping
+	float2 ViewportUV = (SvPosition.xy - float2(Output_ViewportMin)) * Output_ViewportSizeInverse;
+	float2 SceneColorUV = clamp(
+		ViewportUV * Input_UVViewportSize + Input_UVViewportMin,
+		Input_UVViewportBilinearMin,
+		Input_UVViewportBilinearMax);
+
+	float3 SceneColor = Texture2DSampleLevel(SceneColorTexture, SceneColorSampler, SceneColorUV, 0).rgb;
+
+	int2 SceneMinP = int2(View.ViewRectMin.xy);
+	int2 SceneMaxP = int2(View.ViewRectMin.xy + View.ViewSizeAndInvSize.xy) - 1;
+	float2 ScenePosF = View.ViewRectMin.xy + ViewportUV * View.ViewSizeAndInvSize.xy;
+	int2 CenterP = clamp(int2(ScenePosF), SceneMinP, SceneMaxP);
+	uint2 CenterU = uint2(CenterP);
+
+	// 2. Depth fetch & skybox cull
+	float DeviceZ = 0.0;
+	float SceneDepth = LoadLinearDepth(CenterU, DeviceZ);
+	bool bIsSky = (DeviceZ <= 1e-6) || (SceneDepth > 50000.0);
+
+	// 3. LWC-safe Translated World position reconstruction
+	float3 TranslatedWorldPos = SvPositionToTranslatedWorld(float4(ScenePosF, max(DeviceZ, 1e-6), 1.0));
+	float3 RelPos = TranslatedWorldPos - ScanOriginTranslatedWS;
+	float WorldDist = length(RelPos);
+
+	// Global end-of-pulse smooth fade
+	float Progress = saturate(CurrentRadius / max(MaxRadius, 1.0));
+	float GlobalFade = 1.0 - smoothstep(0.84, 1.0, Progress);
+
+	// 4. Spherical pulse wave (leading HDR ring + soft trailing sweep)
+	float SignedDist = WorldDist - CurrentRadius; // <= 0 inside sphere
+	float FrontBand = 0.0;
+	float TrailingFill = 0.0;
+	float WorldGridMask = 0.0;
+	float SweepCoverage = 0.0;
+
+	if (!bIsSky)
+	{
+		// Leading sharp ring peaking at SignedDist = -BandWidth * 0.15 (softened to prevent whiteout bloom)
+		float NormFront = (SignedDist + BandWidth * 0.15) / max(BandWidth, 1.0);
+		FrontBand = exp(-NormFront * NormFront * 7.5);
+		float RazorLip = exp(-pow(SignedDist / max(BandWidth * 0.18, 1.0), 2.0));
+		FrontBand = saturate(FrontBand * 0.72 + RazorLip * 0.38);
+
+		// Soft trail inside the sphere behind the wavefront
+		if (SignedDist <= 0.0)
+		{
+			float InsideDist = -SignedDist;
+			TrailingFill = exp(-InsideDist / max(TrailWidth * 0.55, 1.0)) * 0.16;
+			SweepCoverage = 1.0 - smoothstep(TrailWidth * 0.55, TrailWidth * 1.45, InsideDist);
+		}
+
+		// World-space locked 3D tactical grid lines inside swept area (fwidth anti-aliased)
+		float3 WorldGridCoord = (RelPos + ScanOriginWSModGrid) / max(GridSpacingCm, 10.0);
+		float3 GridDist = abs(frac(WorldGridCoord - 0.5) - 0.5);
+		float3 GridFW = max(fwidth(WorldGridCoord), float3(0.004, 0.004, 0.004));
+		float3 GridLine3 = 1.0 - smoothstep(GridFW * 0.6, GridFW * 1.9, GridDist);
+		float GridLine = max(GridLine3.x, max(GridLine3.y, GridLine3.z));
+		float DistFadeGrid = 1.0 - smoothstep(MaxEdgeFadeDistance * 0.45, MaxEdgeFadeDistance, SceneDepth);
+		WorldGridMask = GridLine * SweepCoverage * DistFadeGrid * GridIntensity;
+	}
+
+	// 5. Adaptive Depth + Substrate WorldNormal Roberts Cross edge outline (4-tap diagonal)
+	float EdgeMask = 0.0;
+	if (!bIsSky && EdgeIntensity > 0.001)
+	{
+		uint2 P00 = ClampScenePixel(CenterP + int2(-1, -1), SceneMinP, SceneMaxP);
+		uint2 P11 = ClampScenePixel(CenterP + int2( 1,  1), SceneMinP, SceneMaxP);
+		uint2 P10 = ClampScenePixel(CenterP + int2( 1, -1), SceneMinP, SceneMaxP);
+		uint2 P01 = ClampScenePixel(CenterP + int2(-1,  1), SceneMinP, SceneMaxP);
+
+		float z00, z11, z10, z01;
+		float D00 = LoadLinearDepth(P00, z00);
+		float D11 = LoadLinearDepth(P11, z11);
+		float D10 = LoadLinearDepth(P10, z10);
+		float D01 = LoadLinearDepth(P01, z01);
+
+		float DepthGrad = sqrt(pow(D00 - D11, 2.0) + pow(D10 - D01, 2.0)) / max(SceneDepth, 120.0);
+		float DepthEdge = smoothstep(DepthEdgeThreshold, DepthEdgeThreshold * 3.0, DepthGrad);
+
+		float3 N00 = LoadWorldNormalSafe(P00);
+		float3 N11 = LoadWorldNormalSafe(P11);
+		float3 N10 = LoadWorldNormalSafe(P10);
+		float3 N01 = LoadWorldNormalSafe(P01);
+
+		float NormalGrad = sqrt(dot(N00 - N11, N00 - N11) + dot(N10 - N01, N10 - N01));
+		float NormalEdge = smoothstep(NormalEdgeThreshold, NormalEdgeThreshold * 2.2, NormalGrad);
+
+		// Distance fade prevents distant foliage/roof noise from turning into black soup
+		float EdgeDistFade = 1.0 - smoothstep(MaxEdgeFadeDistance * 0.4, MaxEdgeFadeDistance, SceneDepth);
+		// Modulate strongly inside swept pulse area, keeping faint architectural contour hints near wavefront
+		EdgeMask = saturate(max(DepthEdge, NormalEdge * 0.85)) * EdgeDistFade * max(SweepCoverage, FrontBand * 0.9) * EdgeIntensity;
+	}
+
+	// 6. CustomStencil segmented object outline & occlusion-aware scan highlight
+	uint CenterStencil = CalcSceneCustomStencil(CenterU);
+	uint NeighborS0 = CalcSceneCustomStencil(ClampScenePixel(CenterP + int2( 2,  0), SceneMinP, SceneMaxP));
+	uint NeighborS1 = CalcSceneCustomStencil(ClampScenePixel(CenterP + int2(-2,  0), SceneMinP, SceneMaxP));
+	uint NeighborS2 = CalcSceneCustomStencil(ClampScenePixel(CenterP + int2( 0,  2), SceneMinP, SceneMaxP));
+	uint NeighborS3 = CalcSceneCustomStencil(ClampScenePixel(CenterP + int2( 0, -2), SceneMinP, SceneMaxP));
+
+	uint EdgeStencilId = CenterStencil;
+	if (EdgeStencilId == 0)
+	{
+		EdgeStencilId = max(max(NeighborS0, NeighborS1), max(NeighborS2, NeighborS3));
+	}
+
+	bool bIsStencilBoundary = (CenterStencil != NeighborS0) || (CenterStencil != NeighborS1) ||
+	                          (CenterStencil != NeighborS2) || (CenterStencil != NeighborS3);
+
+	float3 StencilHighlight = float3(0.0, 0.0, 0.0);
+	float StencilMaskOut = 0.0;
+
+	if (EdgeStencilId >= 1 && EdgeStencilId <= 3)
+	{
+		float CustomDeviceZ = SceneTexturesStruct.CustomDepthTexture.Load(int3(CenterU, 0)).r;
+		float CustomDepth = ConvertFromDeviceZ(CustomDeviceZ);
+		bool bOccluded = (CustomDepth > SceneDepth + 12.0) && !bIsSky;
+
+		float3 SCol = GetStencilColor(EdgeStencilId);
+		// Use custom target visibility if swept by sphere (or approximate via CustomDepth for occluded targets)
+		float EffectiveDist = bOccluded ? CustomDepth : SceneDepth;
+		float TargetCoverage = 1.0;
+		if (bIsSky)
+		{
+			TargetCoverage = 0.0;
+		}
+		else if (!bOccluded)
+		{
+			TargetCoverage = saturate(SweepCoverage + FrontBand);
+		}
+		else
+		{
+			float3 OccTW = SvPositionToTranslatedWorld(float4(ScenePosF, max(CustomDeviceZ, 1e-6), 1.0));
+			float OccDist = length(OccTW - ScanOriginTranslatedWS);
+			float OccSigned = OccDist - CurrentRadius;
+			TargetCoverage = (OccSigned <= 0.0) ? (1.0 - smoothstep(TrailWidth * 0.6, TrailWidth * 1.5, -OccSigned)) : 0.0;
+		}
+
+		if (TargetCoverage > 0.01 && EffectiveDist < MaxEdgeFadeDistance * 1.25)
+		{
+			float OcclScale = bOccluded ? 0.55 : 1.0;
+			if (bIsStencilBoundary)
+			{
+				StencilHighlight = SCol * (WaveHDRIntensity * 0.75 * TargetCoverage * OcclScale);
+				StencilMaskOut = TargetCoverage;
+			}
+			else if (CenterStencil >= 1 && CenterStencil <= 3)
+			{
+				// Subtle scanline interior sheen
+				float ScanLine = 0.5 + 0.5 * sin(ScenePosF.y * 0.45);
+				float FillAmt = (bOccluded ? 0.14 : 0.18) * (0.65 + 0.35 * ScanLine) * TargetCoverage;
+				StencilHighlight = SCol * (FillAmt * 1.6);
+				StencilMaskOut = FillAmt * 2.5;
+			}
+		}
+	}
+
+	// 7. Combine in HDR linear space (pre-Bloom, tuned for crisp cyan glow without clipping)
+	float3 WaveHDR = WaveColor.rgb * (FrontBand * WaveHDRIntensity + TrailingFill * 0.42 + WorldGridMask * 1.45);
+	float3 EdgeHDR = EdgeColor.rgb * (EdgeMask * 1.25);
+	float3 AddedHDR = (WaveHDR + EdgeHDR + StencilHighlight) * GlobalFade;
+
+	float3 FinalColor = SceneColor + AddedHDR;
+
+	if (DebugMode == 1) // EdgeMaskOnly
+	{
+		FinalColor = float3(EdgeMask, EdgeMask, EdgeMask) * EdgeColor.rgb * 1.5 +
+			(bIsStencilBoundary ? GetStencilColor(EdgeStencilId) * StencilMaskOut * 1.8 : float3(0.0, 0.0, 0.0));
+	}
+	else if (DebugMode == 2) // StencilMaskOnly
+	{
+		FinalColor = (EdgeStencilId >= 1 && EdgeStencilId <= 3) ? GetStencilColor(EdgeStencilId) * max(StencilMaskOut, 0.15) * 1.4 : float3(0.01, 0.02, 0.03);
+	}
+	else if (DebugMode == 3) // WorldPulseOnly
+	{
+		FinalColor = WaveHDR * GlobalFade;
+	}
+
+	OutColor = float4(max(FinalColor, 0.0), 1.0);
+}

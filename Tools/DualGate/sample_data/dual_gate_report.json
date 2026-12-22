@@ -1,0 +1,1274 @@
+{
+  "engine_version": "5.9.0",
+  "gpu_adapter": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "output_resolution": "1920x1080",
+  "gates": [
+    {
+      "name": "G1 · High 帧耗预算",
+      "target": "≤ 16.67 ms",
+      "actual": "11.95 ms",
+      "status": "PASS"
+    },
+    {
+      "name": "G2 · Mid 帧耗预算",
+      "target": "≤ 11.11 ms",
+      "actual": "9.35 ms",
+      "status": "PASS"
+    },
+    {
+      "name": "G3 · Low 帧耗预算",
+      "target": "≤ 8.33 ms",
+      "actual": "7.05 ms",
+      "status": "PASS"
+    },
+    {
+      "name": "G4 · 基线优化降幅",
+      "target": "≥ 30.0%",
+      "actual": "70.8%",
+      "status": "PASS"
+    },
+    {
+      "name": "G5 · Mid 画质保真度",
+      "target": "SSIM ≥ 0.80 & 曝≤5%",
+      "actual": "SSIM 0.800 / 曝0.1%",
+      "status": "PASS"
+    },
+    {
+      "name": "G6 · Low 画质可读性",
+      "target": "SSIM ≥ 0.62",
+      "actual": "SSIM 0.498",
+      "status": "WARN"
+    },
+    {
+      "name": "G7 · 8 GB 显存安全线",
+      "target": "≤ 2500 MB",
+      "actual": "335 MB",
+      "status": "PASS"
+    },
+    {
+      "name": "G8 · TacticalScanPass",
+      "target": "≤ 0.25 ms",
+      "actual": "0.142 ms",
+      "status": "PASS"
+    }
+  ],
+  "tier_summaries": {
+    "Baseline_Unoptimized": {
+      "count": 6,
+      "mean_smoothed_gpu_ms": 40.992,
+      "p95_smoothed_gpu_ms": 47.384,
+      "max_smoothed_gpu_ms": 47.442,
+      "mean_profile_total_ms": 41.075,
+      "mean_basepass_ms": 1.024,
+      "mean_nanite_vis_ms": 0.037,
+      "mean_shadow_vsm_ms": 7.125,
+      "mean_direct_lighting_ms": 17.755,
+      "mean_lumen_ms": 4.877,
+      "mean_volumetric_fog_ms": 2.512,
+      "mean_post_processing_ms": 2.876,
+      "mean_tsr_ms": 0.413,
+      "mean_streaming_vram_mb": 327.1,
+      "mean_ssim_vs_high": 0.5215,
+      "mean_overexposed_pct": 0.126,
+      "mean_crushed_black_pct": 13.735
+    },
+    "High": {
+      "count": 6,
+      "mean_smoothed_gpu_ms": 11.952,
+      "p95_smoothed_gpu_ms": 12.777,
+      "max_smoothed_gpu_ms": 12.946,
+      "mean_profile_total_ms": 11.909,
+      "mean_basepass_ms": 0.71,
+      "mean_nanite_vis_ms": 0.026,
+      "mean_shadow_vsm_ms": 1.246,
+      "mean_direct_lighting_ms": 2.177,
+      "mean_lumen_ms": 1.774,
+      "mean_volumetric_fog_ms": 0.181,
+      "mean_post_processing_ms": 2.262,
+      "mean_tsr_ms": 0.323,
+      "mean_streaming_vram_mb": 335.4,
+      "mean_ssim_vs_high": 1.0,
+      "mean_overexposed_pct": 0.122,
+      "mean_crushed_black_pct": 21.064
+    },
+    "Mid": {
+      "count": 6,
+      "mean_smoothed_gpu_ms": 9.353,
+      "p95_smoothed_gpu_ms": 9.849,
+      "max_smoothed_gpu_ms": 9.867,
+      "mean_profile_total_ms": 9.336,
+      "mean_basepass_ms": 0.543,
+      "mean_nanite_vis_ms": 0.022,
+      "mean_shadow_vsm_ms": 1.044,
+      "mean_direct_lighting_ms": 2.31,
+      "mean_lumen_ms": 0.006,
+      "mean_volumetric_fog_ms": 0.091,
+      "mean_post_processing_ms": 2.072,
+      "mean_tsr_ms": 0.295,
+      "mean_streaming_vram_mb": 187.4,
+      "mean_ssim_vs_high": 0.8005,
+      "mean_overexposed_pct": 0.114,
+      "mean_crushed_black_pct": 22.16
+    },
+    "Low": {
+      "count": 6,
+      "mean_smoothed_gpu_ms": 7.053,
+      "p95_smoothed_gpu_ms": 7.375,
+      "max_smoothed_gpu_ms": 7.406,
+      "mean_profile_total_ms": 7.128,
+      "mean_basepass_ms": 0.43,
+      "mean_nanite_vis_ms": 0.017,
+      "mean_shadow_vsm_ms": 0.683,
+      "mean_direct_lighting_ms": 0.848,
+      "mean_lumen_ms": 0.0,
+      "mean_volumetric_fog_ms": 0.0,
+      "mean_post_processing_ms": 2.175,
+      "mean_tsr_ms": 0.012,
+      "mean_streaming_vram_mb": 150.4,
+      "mean_ssim_vs_high": 0.498,
+      "mean_overexposed_pct": 0.089,
+      "mean_crushed_black_pct": 45.09
+    }
+  },
+  "entries": {
+    "Baseline_Unoptimized:ShowcaseCam_01": {
+      "key": "Baseline_Unoptimized:ShowcaseCam_01",
+      "tier": "Baseline_Unoptimized",
+      "cam_index": 1,
+      "smoothed_gpu_ms": 42.776214599609375,
+      "smoothed_frame_ms": 43.16742706298828,
+      "smoothed_fps": 23.16561508178711,
+      "streaming_vram_mb": 309.43359375,
+      "non_streaming_vram_mb": 1855.9765625,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 41.925,
+        "basepass_ms": 1.148,
+        "shadow_vsm_ms": 7.93,
+        "lumen_ms": 4.633,
+        "direct_lighting_ms": 18.126,
+        "nanite_vis_ms": 0.045,
+        "volumetric_fog_ms": 2.206,
+        "post_processing_ms": 2.828,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=7.930ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 72.49,
+        "overexposed_pct": 0.415,
+        "crushed_black_pct": 3.757,
+        "dynamic_range": 215.21,
+        "color_cast": 19.44
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.5402,
+        "psnr_db": 15.14,
+        "mae_rgb": 28.35
+      }
+    },
+    "Baseline_Unoptimized:ShowcaseCam_02": {
+      "key": "Baseline_Unoptimized:ShowcaseCam_02",
+      "tier": "Baseline_Unoptimized",
+      "cam_index": 2,
+      "smoothed_gpu_ms": 39.76051330566406,
+      "smoothed_frame_ms": 42.96843719482422,
+      "smoothed_fps": 23.27289581298828,
+      "streaming_vram_mb": 329.43359375,
+      "non_streaming_vram_mb": 1858.7890625,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 39.546,
+        "basepass_ms": 1.422,
+        "shadow_vsm_ms": 8.438,
+        "lumen_ms": 4.993,
+        "direct_lighting_ms": 15.009,
+        "nanite_vis_ms": 0.037,
+        "volumetric_fog_ms": 2.12,
+        "post_processing_ms": 2.799,
+        "tsr_ms": 2.471,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=8.438ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 50.07,
+        "overexposed_pct": 0.015,
+        "crushed_black_pct": 12.875,
+        "dynamic_range": 192.97,
+        "color_cast": 10.52
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.5311,
+        "psnr_db": 15.6,
+        "mae_rgb": 24.31
+      }
+    },
+    "Baseline_Unoptimized:ShowcaseCam_03": {
+      "key": "Baseline_Unoptimized:ShowcaseCam_03",
+      "tier": "Baseline_Unoptimized",
+      "cam_index": 3,
+      "smoothed_gpu_ms": 28.1117000579834,
+      "smoothed_frame_ms": 31.498634338378906,
+      "smoothed_fps": 31.747407913208008,
+      "streaming_vram_mb": 329.43359375,
+      "non_streaming_vram_mb": 1863.4765625,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 29.238,
+        "basepass_ms": 0.628,
+        "shadow_vsm_ms": 2.371,
+        "lumen_ms": 5.652,
+        "direct_lighting_ms": 12.519,
+        "nanite_vis_ms": 0.035,
+        "volumetric_fog_ms": 1.268,
+        "post_processing_ms": 2.718,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=2.371ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 12.41,
+        "overexposed_pct": 0.0,
+        "crushed_black_pct": 51.187,
+        "dynamic_range": 55.37,
+        "color_cast": 3.33
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.7688,
+        "psnr_db": 27.92,
+        "mae_rgb": 4.68
+      }
+    },
+    "Baseline_Unoptimized:ShowcaseCam_04": {
+      "key": "Baseline_Unoptimized:ShowcaseCam_04",
+      "tier": "Baseline_Unoptimized",
+      "cam_index": 4,
+      "smoothed_gpu_ms": 47.4420051574707,
+      "smoothed_frame_ms": 50.799720764160156,
+      "smoothed_fps": 19.685148239135742,
+      "streaming_vram_mb": 329.43359375,
+      "non_streaming_vram_mb": 1858.7890625,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 47.73,
+        "basepass_ms": 0.972,
+        "shadow_vsm_ms": 12.179,
+        "lumen_ms": 3.894,
+        "direct_lighting_ms": 19.85,
+        "nanite_vis_ms": 0.034,
+        "volumetric_fog_ms": 2.686,
+        "post_processing_ms": 3.0,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=12.179ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 51.17,
+        "overexposed_pct": 0.014,
+        "crushed_black_pct": 14.185,
+        "dynamic_range": 204.55,
+        "color_cast": 17.07
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.4058,
+        "psnr_db": 14.67,
+        "mae_rgb": 30.26
+      }
+    },
+    "Baseline_Unoptimized:ShowcaseCam_05": {
+      "key": "Baseline_Unoptimized:ShowcaseCam_05",
+      "tier": "Baseline_Unoptimized",
+      "cam_index": 5,
+      "smoothed_gpu_ms": 47.2102165222168,
+      "smoothed_frame_ms": 50.085784912109375,
+      "smoothed_fps": 19.965744018554688,
+      "streaming_vram_mb": 329.43359375,
+      "non_streaming_vram_mb": 1858.7890625,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": true,
+      "profilegpu": {
+        "total_gpu_ms": 47.214,
+        "basepass_ms": 1.174,
+        "shadow_vsm_ms": 8.162,
+        "lumen_ms": 4.572,
+        "direct_lighting_ms": 21.841,
+        "nanite_vis_ms": 0.035,
+        "volumetric_fog_ms": 3.151,
+        "post_processing_ms": 3.007,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.144,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=8.162ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 95.49,
+        "overexposed_pct": 0.292,
+        "crushed_black_pct": 0.403,
+        "dynamic_range": 225.15,
+        "color_cast": 16.68
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.492,
+        "psnr_db": 13.31,
+        "mae_rgb": 38.11
+      }
+    },
+    "Baseline_Unoptimized:ShowcaseCam_06": {
+      "key": "Baseline_Unoptimized:ShowcaseCam_06",
+      "tier": "Baseline_Unoptimized",
+      "cam_index": 6,
+      "smoothed_gpu_ms": 40.649940490722656,
+      "smoothed_frame_ms": 43.66910171508789,
+      "smoothed_fps": 22.899486541748047,
+      "streaming_vram_mb": 335.43359375,
+      "non_streaming_vram_mb": 1863.4765625,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 40.795,
+        "basepass_ms": 0.8,
+        "shadow_vsm_ms": 3.672,
+        "lumen_ms": 5.516,
+        "direct_lighting_ms": 19.187,
+        "nanite_vis_ms": 0.035,
+        "volumetric_fog_ms": 3.64,
+        "post_processing_ms": 2.903,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=3.672ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 103.12,
+        "overexposed_pct": 0.017,
+        "crushed_black_pct": 0.0,
+        "dynamic_range": 186.94,
+        "color_cast": 35.69
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.3913,
+        "psnr_db": 11.98,
+        "mae_rgb": 54.67
+      }
+    },
+    "High:ShowcaseCam_01": {
+      "key": "High:ShowcaseCam_01",
+      "tier": "High",
+      "cam_index": 1,
+      "smoothed_gpu_ms": 12.945599555969238,
+      "smoothed_frame_ms": 17.3154296875,
+      "smoothed_fps": 57.75196075439453,
+      "streaming_vram_mb": 335.43359375,
+      "non_streaming_vram_mb": 1337.421875,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 12.217,
+        "basepass_ms": 0.677,
+        "shadow_vsm_ms": 1.282,
+        "lumen_ms": 1.58,
+        "direct_lighting_ms": 2.403,
+        "nanite_vis_ms": 0.031,
+        "volumetric_fog_ms": 0.21,
+        "post_processing_ms": 2.252,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.282ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 47.78,
+        "overexposed_pct": 0.423,
+        "crushed_black_pct": 2.459,
+        "dynamic_range": 211.03,
+        "color_cast": 5.53
+      },
+      "fidelity_vs_high": {
+        "ssim": 1.0,
+        "psnr_db": 99.0,
+        "mae_rgb": 0.0
+      }
+    },
+    "High:ShowcaseCam_02": {
+      "key": "High:ShowcaseCam_02",
+      "tier": "High",
+      "cam_index": 2,
+      "smoothed_gpu_ms": 12.150416374206543,
+      "smoothed_frame_ms": 14.584715843200684,
+      "smoothed_fps": 68.56492614746094,
+      "streaming_vram_mb": 335.43359375,
+      "non_streaming_vram_mb": 1334.921875,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 12.199,
+        "basepass_ms": 0.853,
+        "shadow_vsm_ms": 1.492,
+        "lumen_ms": 1.867,
+        "direct_lighting_ms": 1.973,
+        "nanite_vis_ms": 0.025,
+        "volumetric_fog_ms": 0.181,
+        "post_processing_ms": 2.242,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.492ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 25.2,
+        "overexposed_pct": 0.0,
+        "crushed_black_pct": 20.366,
+        "dynamic_range": 85.37,
+        "color_cast": 4.59
+      },
+      "fidelity_vs_high": {
+        "ssim": 1.0,
+        "psnr_db": 99.0,
+        "mae_rgb": 0.0
+      }
+    },
+    "High:ShowcaseCam_03": {
+      "key": "High:ShowcaseCam_03",
+      "tier": "High",
+      "cam_index": 3,
+      "smoothed_gpu_ms": 10.425207138061523,
+      "smoothed_frame_ms": 12.646868705749512,
+      "smoothed_fps": 79.07095336914062,
+      "streaming_vram_mb": 335.43359375,
+      "non_streaming_vram_mb": 1337.421875,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 10.651,
+        "basepass_ms": 0.426,
+        "shadow_vsm_ms": 1.028,
+        "lumen_ms": 2.013,
+        "direct_lighting_ms": 1.759,
+        "nanite_vis_ms": 0.018,
+        "volumetric_fog_ms": 0.15,
+        "post_processing_ms": 2.174,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.028ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 7.88,
+        "overexposed_pct": 0.0,
+        "crushed_black_pct": 68.557,
+        "dynamic_range": 25.39,
+        "color_cast": 1.01
+      },
+      "fidelity_vs_high": {
+        "ssim": 1.0,
+        "psnr_db": 99.0,
+        "mae_rgb": 0.0
+      }
+    },
+    "High:ShowcaseCam_04": {
+      "key": "High:ShowcaseCam_04",
+      "tier": "High",
+      "cam_index": 4,
+      "smoothed_gpu_ms": 11.661576271057129,
+      "smoothed_frame_ms": 13.938603401184082,
+      "smoothed_fps": 71.74320220947266,
+      "streaming_vram_mb": 335.43359375,
+      "non_streaming_vram_mb": 1334.921875,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 11.64,
+        "basepass_ms": 0.642,
+        "shadow_vsm_ms": 1.255,
+        "lumen_ms": 1.482,
+        "direct_lighting_ms": 2.286,
+        "nanite_vis_ms": 0.025,
+        "volumetric_fog_ms": 0.224,
+        "post_processing_ms": 2.239,
+        "tsr_ms": 0.016,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.255ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 18.51,
+        "overexposed_pct": 0.0,
+        "crushed_black_pct": 28.835,
+        "dynamic_range": 196.3,
+        "color_cast": 1.3
+      },
+      "fidelity_vs_high": {
+        "ssim": 1.0,
+        "psnr_db": 99.0,
+        "mae_rgb": 0.0
+      }
+    },
+    "High:ShowcaseCam_05": {
+      "key": "High:ShowcaseCam_05",
+      "tier": "High",
+      "cam_index": 5,
+      "smoothed_gpu_ms": 12.25495433807373,
+      "smoothed_frame_ms": 14.543638229370117,
+      "smoothed_fps": 68.75858306884766,
+      "streaming_vram_mb": 335.43359375,
+      "non_streaming_vram_mb": 1334.921875,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": true,
+      "profilegpu": {
+        "total_gpu_ms": 12.485,
+        "basepass_ms": 0.914,
+        "shadow_vsm_ms": 1.348,
+        "lumen_ms": 1.664,
+        "direct_lighting_ms": 2.335,
+        "nanite_vis_ms": 0.027,
+        "volumetric_fog_ms": 0.169,
+        "post_processing_ms": 2.384,
+        "tsr_ms": 1.921,
+        "tactical_scan_ms": 0.142,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.348ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 66.91,
+        "overexposed_pct": 0.296,
+        "crushed_black_pct": 3.572,
+        "dynamic_range": 224.74,
+        "color_cast": 5.48
+      },
+      "fidelity_vs_high": {
+        "ssim": 1.0,
+        "psnr_db": 99.0,
+        "mae_rgb": 0.0
+      }
+    },
+    "High:ShowcaseCam_06": {
+      "key": "High:ShowcaseCam_06",
+      "tier": "High",
+      "cam_index": 6,
+      "smoothed_gpu_ms": 12.271800994873047,
+      "smoothed_frame_ms": 14.677386283874512,
+      "smoothed_fps": 68.13201904296875,
+      "streaming_vram_mb": 335.43359375,
+      "non_streaming_vram_mb": 1337.421875,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 12.265,
+        "basepass_ms": 0.748,
+        "shadow_vsm_ms": 1.071,
+        "lumen_ms": 2.035,
+        "direct_lighting_ms": 2.307,
+        "nanite_vis_ms": 0.03,
+        "volumetric_fog_ms": 0.155,
+        "post_processing_ms": 2.283,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.071ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 42.12,
+        "overexposed_pct": 0.013,
+        "crushed_black_pct": 2.597,
+        "dynamic_range": 198.57,
+        "color_cast": 10.55
+      },
+      "fidelity_vs_high": {
+        "ssim": 1.0,
+        "psnr_db": 99.0,
+        "mae_rgb": 0.0
+      }
+    },
+    "Mid:ShowcaseCam_01": {
+      "key": "Mid:ShowcaseCam_01",
+      "tier": "Mid",
+      "cam_index": 1,
+      "smoothed_gpu_ms": 9.79267406463623,
+      "smoothed_frame_ms": 12.372870445251465,
+      "smoothed_fps": 80.82199096679688,
+      "streaming_vram_mb": 187.43359375,
+      "non_streaming_vram_mb": 1222.0703125,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 10.041,
+        "basepass_ms": 0.828,
+        "shadow_vsm_ms": 1.108,
+        "lumen_ms": 0.007,
+        "direct_lighting_ms": 2.481,
+        "nanite_vis_ms": 0.021,
+        "volumetric_fog_ms": 0.093,
+        "post_processing_ms": 2.08,
+        "tsr_ms": 1.765,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.108ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 46.9,
+        "overexposed_pct": 0.497,
+        "crushed_black_pct": 4.313,
+        "dynamic_range": 222.22,
+        "color_cast": 6.37
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.7621,
+        "psnr_db": 19.78,
+        "mae_rgb": 10.71
+      }
+    },
+    "Mid:ShowcaseCam_02": {
+      "key": "Mid:ShowcaseCam_02",
+      "tier": "Mid",
+      "cam_index": 2,
+      "smoothed_gpu_ms": 9.54002571105957,
+      "smoothed_frame_ms": 11.76779556274414,
+      "smoothed_fps": 84.9776840209961,
+      "streaming_vram_mb": 187.43359375,
+      "non_streaming_vram_mb": 1220.1328125,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 9.283,
+        "basepass_ms": 0.546,
+        "shadow_vsm_ms": 1.146,
+        "lumen_ms": 0.004,
+        "direct_lighting_ms": 2.271,
+        "nanite_vis_ms": 0.021,
+        "volumetric_fog_ms": 0.092,
+        "post_processing_ms": 2.032,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.146ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 21.61,
+        "overexposed_pct": 0.0,
+        "crushed_black_pct": 30.635,
+        "dynamic_range": 79.15,
+        "color_cast": 7.58
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.7831,
+        "psnr_db": 24.53,
+        "mae_rgb": 7.17
+      }
+    },
+    "Mid:ShowcaseCam_03": {
+      "key": "Mid:ShowcaseCam_03",
+      "tier": "Mid",
+      "cam_index": 3,
+      "smoothed_gpu_ms": 8.327791213989258,
+      "smoothed_frame_ms": 11.245076179504395,
+      "smoothed_fps": 88.92781066894531,
+      "streaming_vram_mb": 187.43359375,
+      "non_streaming_vram_mb": 1222.0703125,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 8.173,
+        "basepass_ms": 0.349,
+        "shadow_vsm_ms": 0.786,
+        "lumen_ms": 0.005,
+        "direct_lighting_ms": 1.886,
+        "nanite_vis_ms": 0.021,
+        "volumetric_fog_ms": 0.085,
+        "post_processing_ms": 2.01,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=0.786ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 8.19,
+        "overexposed_pct": 0.0,
+        "crushed_black_pct": 65.162,
+        "dynamic_range": 25.13,
+        "color_cast": 0.91
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.929,
+        "psnr_db": 36.88,
+        "mae_rgb": 2.03
+      }
+    },
+    "Mid:ShowcaseCam_04": {
+      "key": "Mid:ShowcaseCam_04",
+      "tier": "Mid",
+      "cam_index": 4,
+      "smoothed_gpu_ms": 9.19791316986084,
+      "smoothed_frame_ms": 11.264225959777832,
+      "smoothed_fps": 88.77662658691406,
+      "streaming_vram_mb": 187.43359375,
+      "non_streaming_vram_mb": 1220.1328125,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 9.456,
+        "basepass_ms": 0.489,
+        "shadow_vsm_ms": 1.062,
+        "lumen_ms": 0.008,
+        "direct_lighting_ms": 2.391,
+        "nanite_vis_ms": 0.022,
+        "volumetric_fog_ms": 0.091,
+        "post_processing_ms": 2.056,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.062ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 20.43,
+        "overexposed_pct": 0.0,
+        "crushed_black_pct": 27.709,
+        "dynamic_range": 194.43,
+        "color_cast": 2.15
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.8108,
+        "psnr_db": 28.74,
+        "mae_rgb": 5.48
+      }
+    },
+    "Mid:ShowcaseCam_05": {
+      "key": "Mid:ShowcaseCam_05",
+      "tier": "Mid",
+      "cam_index": 5,
+      "smoothed_gpu_ms": 9.86731243133545,
+      "smoothed_frame_ms": 11.970026969909668,
+      "smoothed_fps": 83.54199981689453,
+      "streaming_vram_mb": 187.43359375,
+      "non_streaming_vram_mb": 1220.1328125,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": true,
+      "profilegpu": {
+        "total_gpu_ms": 9.512,
+        "basepass_ms": 0.538,
+        "shadow_vsm_ms": 1.042,
+        "lumen_ms": 0.006,
+        "direct_lighting_ms": 2.264,
+        "nanite_vis_ms": 0.025,
+        "volumetric_fog_ms": 0.093,
+        "post_processing_ms": 2.198,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.14,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.042ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 67.26,
+        "overexposed_pct": 0.171,
+        "crushed_black_pct": 4.097,
+        "dynamic_range": 223.77,
+        "color_cast": 6.42
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.7023,
+        "psnr_db": 17.73,
+        "mae_rgb": 14.07
+      }
+    },
+    "Mid:ShowcaseCam_06": {
+      "key": "Mid:ShowcaseCam_06",
+      "tier": "Mid",
+      "cam_index": 6,
+      "smoothed_gpu_ms": 9.392892837524414,
+      "smoothed_frame_ms": 11.488943099975586,
+      "smoothed_fps": 87.04020690917969,
+      "streaming_vram_mb": 187.43359375,
+      "non_streaming_vram_mb": 1222.0703125,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 9.551,
+        "basepass_ms": 0.508,
+        "shadow_vsm_ms": 1.121,
+        "lumen_ms": 0.004,
+        "direct_lighting_ms": 2.567,
+        "nanite_vis_ms": 0.02,
+        "volumetric_fog_ms": 0.091,
+        "post_processing_ms": 2.057,
+        "tsr_ms": 0.001,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.121ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 46.58,
+        "overexposed_pct": 0.015,
+        "crushed_black_pct": 1.045,
+        "dynamic_range": 194.64,
+        "color_cast": 10.39
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.816,
+        "psnr_db": 24.75,
+        "mae_rgb": 8.55
+      }
+    },
+    "Low:ShowcaseCam_01": {
+      "key": "Low:ShowcaseCam_01",
+      "tier": "Low",
+      "cam_index": 1,
+      "smoothed_gpu_ms": 7.405689239501953,
+      "smoothed_frame_ms": 11.628593444824219,
+      "smoothed_fps": 85.99492645263672,
+      "streaming_vram_mb": 150.43359375,
+      "non_streaming_vram_mb": 1088.2734375,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 7.457,
+        "basepass_ms": 0.431,
+        "shadow_vsm_ms": 0.769,
+        "lumen_ms": 0.0,
+        "direct_lighting_ms": 0.903,
+        "nanite_vis_ms": 0.017,
+        "volumetric_fog_ms": 0.0,
+        "post_processing_ms": 2.252,
+        "tsr_ms": 0.009,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=0.769ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 25.53,
+        "overexposed_pct": 0.379,
+        "crushed_black_pct": 45.203,
+        "dynamic_range": 217.31,
+        "color_cast": 0.49
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.4065,
+        "psnr_db": 16.39,
+        "mae_rgb": 27.9
+      }
+    },
+    "Low:ShowcaseCam_02": {
+      "key": "Low:ShowcaseCam_02",
+      "tier": "Low",
+      "cam_index": 2,
+      "smoothed_gpu_ms": 7.163799285888672,
+      "smoothed_frame_ms": 11.237346649169922,
+      "smoothed_fps": 88.98897552490234,
+      "streaming_vram_mb": 150.43359375,
+      "non_streaming_vram_mb": 1086.8984375,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 7.283,
+        "basepass_ms": 0.457,
+        "shadow_vsm_ms": 0.763,
+        "lumen_ms": 0.0,
+        "direct_lighting_ms": 0.866,
+        "nanite_vis_ms": 0.017,
+        "volumetric_fog_ms": 0.0,
+        "post_processing_ms": 2.171,
+        "tsr_ms": 0.009,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=0.763ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 14.59,
+        "overexposed_pct": 0.0,
+        "crushed_black_pct": 50.463,
+        "dynamic_range": 71.47,
+        "color_cast": 7.27
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.4166,
+        "psnr_db": 20.06,
+        "mae_rgb": 18.95
+      }
+    },
+    "Low:ShowcaseCam_03": {
+      "key": "Low:ShowcaseCam_03",
+      "tier": "Low",
+      "cam_index": 3,
+      "smoothed_gpu_ms": 6.3316731452941895,
+      "smoothed_frame_ms": 11.257379531860352,
+      "smoothed_fps": 88.83061981201172,
+      "streaming_vram_mb": 150.43359375,
+      "non_streaming_vram_mb": 1088.2734375,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 6.388,
+        "basepass_ms": 0.333,
+        "shadow_vsm_ms": 0.612,
+        "lumen_ms": 0.0,
+        "direct_lighting_ms": 0.654,
+        "nanite_vis_ms": 0.016,
+        "volumetric_fog_ms": 0.0,
+        "post_processing_ms": 2.143,
+        "tsr_ms": 0.008,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=0.612ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 20.96,
+        "overexposed_pct": 0.0,
+        "crushed_black_pct": 28.508,
+        "dynamic_range": 48.82,
+        "color_cast": 10.45
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.5673,
+        "psnr_db": 21.71,
+        "mae_rgb": 16.01
+      }
+    },
+    "Low:ShowcaseCam_04": {
+      "key": "Low:ShowcaseCam_04",
+      "tier": "Low",
+      "cam_index": 4,
+      "smoothed_gpu_ms": 6.905037879943848,
+      "smoothed_frame_ms": 11.260048866271973,
+      "smoothed_fps": 88.80956268310547,
+      "streaming_vram_mb": 150.43359375,
+      "non_streaming_vram_mb": 1086.8984375,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 6.959,
+        "basepass_ms": 0.418,
+        "shadow_vsm_ms": 0.661,
+        "lumen_ms": 0.0,
+        "direct_lighting_ms": 0.722,
+        "nanite_vis_ms": 0.018,
+        "volumetric_fog_ms": 0.0,
+        "post_processing_ms": 2.19,
+        "tsr_ms": 0.009,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=0.661ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 12.21,
+        "overexposed_pct": 0.0,
+        "crushed_black_pct": 70.386,
+        "dynamic_range": 201.29,
+        "color_cast": 3.96
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.5251,
+        "psnr_db": 25.49,
+        "mae_rgb": 9.79
+      }
+    },
+    "Low:ShowcaseCam_05": {
+      "key": "Low:ShowcaseCam_05",
+      "tier": "Low",
+      "cam_index": 5,
+      "smoothed_gpu_ms": 7.284093856811523,
+      "smoothed_frame_ms": 11.238335609436035,
+      "smoothed_fps": 88.98114776611328,
+      "streaming_vram_mb": 150.43359375,
+      "non_streaming_vram_mb": 1086.8984375,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": true,
+      "profilegpu": {
+        "total_gpu_ms": 7.373,
+        "basepass_ms": 0.512,
+        "shadow_vsm_ms": 0.651,
+        "lumen_ms": 0.0,
+        "direct_lighting_ms": 0.905,
+        "nanite_vis_ms": 0.016,
+        "volumetric_fog_ms": 0.0,
+        "post_processing_ms": 2.346,
+        "tsr_ms": 0.009,
+        "tactical_scan_ms": 0.14,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=0.651ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 56.57,
+        "overexposed_pct": 0.148,
+        "crushed_black_pct": 22.225,
+        "dynamic_range": 226.44,
+        "color_cast": 13.49
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.5765,
+        "psnr_db": 16.24,
+        "mae_rgb": 23.28
+      }
+    },
+    "Low:ShowcaseCam_06": {
+      "key": "Low:ShowcaseCam_06",
+      "tier": "Low",
+      "cam_index": 6,
+      "smoothed_gpu_ms": 7.230612277984619,
+      "smoothed_frame_ms": 11.224136352539062,
+      "smoothed_fps": 89.09371185302734,
+      "streaming_vram_mb": 150.43359375,
+      "non_streaming_vram_mb": 1088.2734375,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 7.311,
+        "basepass_ms": 0.432,
+        "shadow_vsm_ms": 0.643,
+        "lumen_ms": 0.0,
+        "direct_lighting_ms": 1.035,
+        "nanite_vis_ms": 0.019,
+        "volumetric_fog_ms": 0.0,
+        "post_processing_ms": 1.948,
+        "tsr_ms": 0.025,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=0.643ms"
+        ]
+      },
+      "histogram": {
+        "mean_luma": 23.87,
+        "overexposed_pct": 0.006,
+        "crushed_black_pct": 53.756,
+        "dynamic_range": 207.58,
+        "color_cast": 3.74
+      },
+      "fidelity_vs_high": {
+        "ssim": 0.4958,
+        "psnr_db": 19.03,
+        "mae_rgb": 20.19
+      }
+    },
+    "Special:Stress15_VSM": {
+      "key": "Special:Stress15_VSM",
+      "tier": "Stress15_VSM",
+      "cam_index": 6,
+      "smoothed_gpu_ms": 26.395233154296875,
+      "smoothed_frame_ms": 28.9925537109375,
+      "smoothed_fps": 34.491615295410156,
+      "streaming_vram_mb": 301.68359375,
+      "non_streaming_vram_mb": 1363.125,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 25.928,
+        "basepass_ms": 0.911,
+        "shadow_vsm_ms": 1.73,
+        "lumen_ms": 3.548,
+        "direct_lighting_ms": 11.754,
+        "nanite_vis_ms": 0.04,
+        "volumetric_fog_ms": 0.444,
+        "post_processing_ms": 2.878,
+        "tsr_ms": 0.028,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.730ms"
+        ]
+      }
+    },
+    "Special:Stress15_MegaLights": {
+      "key": "Special:Stress15_MegaLights",
+      "tier": "Stress15_MegaLights",
+      "cam_index": 6,
+      "smoothed_gpu_ms": 19.763446807861328,
+      "smoothed_frame_ms": 22.59844970703125,
+      "smoothed_fps": 44.250823974609375,
+      "streaming_vram_mb": 305.43359375,
+      "non_streaming_vram_mb": 1415.5,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 19.761,
+        "basepass_ms": 0.951,
+        "shadow_vsm_ms": 0.509,
+        "lumen_ms": 3.388,
+        "direct_lighting_ms": 1.129,
+        "nanite_vis_ms": 0.036,
+        "volumetric_fog_ms": 0.175,
+        "post_processing_ms": 2.882,
+        "tsr_ms": 0.028,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 4.681,
+        "megalights_events": [
+          "MegaLightsLightPowerDelta=0.005ms",
+          "MegaLights=1.588ms",
+          "ClearBuffer(MegaLights.TileAllocator Size=40bytes)=0.001ms",
+          "ClearBuffer(MegaLights.DownsampledTileAllocator Size=40bytes)=0.003ms",
+          "MegaLights=4.681ms",
+          "ClearBuffer(MegaLights.CompactedTraceTexelAllocator Size=4bytes)=0.269ms",
+          "ClearBuffer(MegaLights.CompactedTraceTexelAllocator Size=4bytes)=0.004ms",
+          "ClearBuffer(MegaLights.CompactedVolumeTraceTexelAllocator Size=4bytes)=0.000ms",
+          "Temporal Filter Cascade:0 MegaLights:1=0.016ms",
+          "Temporal Filter Cascade:1 MegaLights:1=0.012ms"
+        ],
+        "shadow_events": [
+          "ShadowDepths=0.509ms"
+        ]
+      }
+    },
+    "Special:VSM_Uncached_Baseline": {
+      "key": "Special:VSM_Uncached_Baseline",
+      "tier": "VSM_Uncached",
+      "cam_index": 4,
+      "smoothed_gpu_ms": 15.747782707214355,
+      "smoothed_frame_ms": 19.20939826965332,
+      "smoothed_fps": 52.0578498840332,
+      "streaming_vram_mb": 316.43359375,
+      "non_streaming_vram_mb": 1323.0625,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 15.63,
+        "basepass_ms": 1.004,
+        "shadow_vsm_ms": 1.528,
+        "lumen_ms": 2.317,
+        "direct_lighting_ms": 3.466,
+        "nanite_vis_ms": 0.036,
+        "volumetric_fog_ms": 0.169,
+        "post_processing_ms": 2.942,
+        "tsr_ms": 0.025,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.528ms"
+        ]
+      }
+    },
+    "Special:VSM_Cached_Optimized": {
+      "key": "Special:VSM_Cached_Optimized",
+      "tier": "VSM_Cached",
+      "cam_index": 4,
+      "smoothed_gpu_ms": 15.4378662109375,
+      "smoothed_frame_ms": 17.730430603027344,
+      "smoothed_fps": 56.400211334228516,
+      "streaming_vram_mb": 316.43359375,
+      "non_streaming_vram_mb": 1323.0625,
+      "texture_pool_mb": 2500,
+      "dedicated_vram_mb": 7956,
+      "scan_enabled": false,
+      "profilegpu": {
+        "total_gpu_ms": 15.607,
+        "basepass_ms": 0.998,
+        "shadow_vsm_ms": 1.329,
+        "lumen_ms": 2.51,
+        "direct_lighting_ms": 3.452,
+        "nanite_vis_ms": 0.036,
+        "volumetric_fog_ms": 0.17,
+        "post_processing_ms": 2.91,
+        "tsr_ms": 0.022,
+        "tactical_scan_ms": 0.0,
+        "megalights_ms": 0.0,
+        "megalights_events": [],
+        "shadow_events": [
+          "ShadowDepths=1.329ms"
+        ]
+      }
+    }
+  }
+}

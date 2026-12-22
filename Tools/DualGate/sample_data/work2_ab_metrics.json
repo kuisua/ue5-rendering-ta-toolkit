@@ -1,0 +1,176 @@
+{
+  "shader_metrics": {
+    "engine_version": "5.9.0",
+    "rhi": "D3D12",
+    "shader_platform": 49,
+    "rdg_global_shader_compiled": true,
+    "M_PP_TacticalScan": {
+      "ps_instructions": 186,
+      "vs_instructions": 147,
+      "num_samplers": 2,
+      "ps_texture_samples": 8,
+      "vs_texture_samples": 0,
+      "uv_scalars": 0,
+      "interpolator_scalars": 0
+    }
+  },
+  "runtime_gpu_ms": {
+    "01_Cam05_Baseline_Off.png": 18.976930618286133,
+    "02_Cam05_RDG_PulseNear.png": 20.387426376342773,
+    "03_Cam05_RDG_PulseMid_Stencil.png": 20.06939697265625,
+    "04_Cam05_RDG_PulseFar.png": 21.473299026489258,
+    "05_Cam05_PPM_PulseMid_Stencil.png": 19.479204177856445,
+    "06_Cam05_RDG_TSR_67pct.png": 13.881576538085938,
+    "07_Cam05_PPM_TSR_67pct.png": 13.392773628234863,
+    "08_Cam05_RDG_DebugEdges.png": 20.78532600402832,
+    "09_Cam01_RDG_HeroPulse_HUD.png": 21.902860641479492,
+    "10_Cam05_RDG_AfterDOF_PreTSR.png": 21.627281188964844
+  },
+  "profilegpu": {
+    "log_path": "Saved/Logs/Work2Capture.log",
+    "marker_count": 5,
+    "sections": {
+      "Baseline_Off_100pct": {
+        "graphics_total_ms": 20.4,
+        "post_processing_ms": 1.16,
+        "basepass_ms": 1.008,
+        "shadow_depths_ms": 2.954,
+        "tactical_scan_rdg_ms": null,
+        "tactical_scan_rdg_exclusive_ms": null,
+        "post_process_material_ms": null,
+        "post_process_material_exclusive_ms": null,
+        "bloom_ms": 0.109,
+        "tsr_ms": 1.157,
+        "tonemap_ms": 0.084,
+        "matched_events": [
+          "<root>: incl=13.242ms",
+          "PostProcessing: incl=1.160ms",
+          "TemporalSuperResolution(sg.AntiAliasingQuality=3) 1920x1080 -> 1920x1080: incl=1.157ms",
+          "<root>: incl=20.400ms",
+          "BasePass: incl=1.008ms",
+          "ShadowDepths: incl=2.954ms",
+          "Bloom: incl=0.109ms",
+          "Tonemap 1920x1080 (PS GammaOnly=0): incl=0.084ms"
+        ]
+      },
+      "RDG_SVE_100pct": {
+        "graphics_total_ms": 21.524,
+        "post_processing_ms": 1.239,
+        "basepass_ms": 1.708,
+        "shadow_depths_ms": 1.986,
+        "tactical_scan_rdg_ms": 0.128,
+        "tactical_scan_rdg_exclusive_ms": 0.128,
+        "post_process_material_ms": null,
+        "post_process_material_exclusive_ms": null,
+        "bloom_ms": 0.35,
+        "tsr_ms": 1.236,
+        "tonemap_ms": 0.086,
+        "matched_events": [
+          "<root>: incl=14.364ms",
+          "PostProcessing: incl=1.239ms",
+          "TemporalSuperResolution(sg.AntiAliasingQuality=3) 1920x1080 -> 1920x1080: incl=1.236ms",
+          "<root>: incl=21.524ms",
+          "BasePass: incl=1.708ms",
+          "ShadowDepths: incl=1.986ms",
+          "TacticalScanPass: incl=0.129ms excl=0.001ms",
+          "TacticalScanPass.Composite: incl=0.128ms excl=0.128ms",
+          "Bloom: incl=0.350ms",
+          "Tonemap 1920x1080 (PS GammaOnly=0): incl=0.086ms"
+        ]
+      },
+      "PPM_Mat_100pct": {
+        "graphics_total_ms": 20.899,
+        "post_processing_ms": 1.867,
+        "basepass_ms": 1.05,
+        "shadow_depths_ms": 2.822,
+        "tactical_scan_rdg_ms": null,
+        "tactical_scan_rdg_exclusive_ms": null,
+        "post_process_material_ms": 0.11,
+        "post_process_material_exclusive_ms": 0.11,
+        "bloom_ms": 0.102,
+        "tsr_ms": 1.864,
+        "tonemap_ms": 0.086,
+        "matched_events": [
+          "<root>: incl=14.108ms",
+          "PostProcessing: incl=1.867ms",
+          "TemporalSuperResolution(sg.AntiAliasingQuality=3) 1920x1080 -> 1920x1080: incl=1.864ms",
+          "<root>: incl=20.899ms",
+          "BasePass: incl=1.050ms",
+          "ShadowDepths: incl=2.822ms",
+          "PostProcessMaterial 1920x1080 Material=M_PP_TacticalScan: incl=0.110ms excl=0.000ms",
+          "M_PP_TacticalScan: incl=0.110ms excl=0.110ms",
+          "Bloom: incl=0.102ms",
+          "Tonemap 1920x1080 (PS GammaOnly=0): incl=0.086ms"
+        ]
+      },
+      "RDG_SVE_TSR67pct": {
+        "graphics_total_ms": 13.016,
+        "post_processing_ms": 0.432,
+        "basepass_ms": 0.811,
+        "shadow_depths_ms": 1.41,
+        "tactical_scan_rdg_ms": 0.141,
+        "tactical_scan_rdg_exclusive_ms": 0.141,
+        "post_process_material_ms": null,
+        "post_process_material_exclusive_ms": null,
+        "bloom_ms": 0.106,
+        "tsr_ms": 0.43,
+        "tonemap_ms": 0.085,
+        "matched_events": [
+          "<root>: incl=6.148ms",
+          "PostProcessing: incl=0.432ms",
+          "TemporalSuperResolution(sg.AntiAliasingQuality=3) 1287x724 -> 1920x1080: incl=0.430ms",
+          "<root>: incl=13.016ms",
+          "BasePass: incl=0.811ms",
+          "ShadowDepths: incl=1.410ms",
+          "TacticalScanPass: incl=0.141ms excl=0.000ms",
+          "TacticalScanPass.Composite: incl=0.141ms excl=0.141ms",
+          "Bloom: incl=0.106ms",
+          "Tonemap 1920x1080 (PS GammaOnly=0): incl=0.085ms"
+        ]
+      },
+      "PPM_Mat_TSR67pct": {
+        "graphics_total_ms": 13.493,
+        "post_processing_ms": 0.426,
+        "basepass_ms": 0.6,
+        "shadow_depths_ms": 2.53,
+        "tactical_scan_rdg_ms": null,
+        "tactical_scan_rdg_exclusive_ms": null,
+        "post_process_material_ms": 0.151,
+        "post_process_material_exclusive_ms": 0.151,
+        "bloom_ms": 0.106,
+        "tsr_ms": 0.423,
+        "tonemap_ms": 0.085,
+        "matched_events": [
+          "<root>: incl=6.659ms",
+          "PostProcessing: incl=0.426ms",
+          "TemporalSuperResolution(sg.AntiAliasingQuality=3) 1287x724 -> 1920x1080: incl=0.423ms",
+          "<root>: incl=13.493ms",
+          "BasePass: incl=0.600ms",
+          "ShadowDepths: incl=2.530ms",
+          "PostProcessMaterial 1920x1080 Material=M_PP_TacticalScan: incl=0.151ms excl=0.000ms",
+          "M_PP_TacticalScan: incl=0.151ms excl=0.151ms",
+          "Bloom: incl=0.106ms",
+          "Tonemap 1920x1080 (PS GammaOnly=0): incl=0.085ms"
+        ]
+      }
+    }
+  },
+  "parity_100pct": {
+    "mae_rgb_255": 10.719,
+    "rmse_rgb_255": 24.615,
+    "psnr_db": 20.31,
+    "ssim": 0.7773
+  },
+  "parity_tsr67": {
+    "mae_rgb_255": 34.485,
+    "rmse_rgb_255": 60.609,
+    "psnr_db": 12.48,
+    "ssim": 0.3525
+  },
+  "parity_rdg_100_vs_tsr67": {
+    "mae_rgb_255": 12.995,
+    "rmse_rgb_255": 32.778,
+    "psnr_db": 17.82,
+    "ssim": 0.7074
+  }
+}

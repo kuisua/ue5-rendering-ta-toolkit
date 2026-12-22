@@ -1,0 +1,24 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "TacticalScanPass",
+	"Description": "UE 5.9 C++ FSceneViewExtension + RDG + HLSL Tactical Scan Pulse & Substrate-aware Adaptive Edge Outline plugin (Work 2).",
+	"Category": "Rendering",
+	"CreatedBy": "Huang Jian",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "TacticalScanPass",
+			"Type": "Runtime",
+			"LoadingPhase": "PostConfigInit"
+		}
+	]
+}

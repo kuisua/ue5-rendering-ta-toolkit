@@ -1,0 +1,385 @@
+{
+	"engine_version": "5.9.0",
+	"gbuffer_mode": "Substrate Blendable GBuffer (r.Substrate.ProjectGBufferFormat=0)",
+	"rhi": "D3D12",
+	"materials":
+	{
+		"MI_Ground_RainAlley_HeightBlend":
+		{
+			"High":
+			{
+				"ps_instructions": 526,
+				"vs_instructions": 158,
+				"num_samplers": 2,
+				"ps_texture_samples": 12,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Medium":
+			{
+				"ps_instructions": 519,
+				"vs_instructions": 158,
+				"num_samplers": 2,
+				"ps_texture_samples": 12,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Low":
+			{
+				"ps_instructions": 452,
+				"vs_instructions": 158,
+				"num_samplers": 2,
+				"ps_texture_samples": 12,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			}
+		},
+		"MI_Ground_NoRipples":
+		{
+			"High":
+			{
+				"ps_instructions": 486,
+				"vs_instructions": 158,
+				"num_samplers": 2,
+				"ps_texture_samples": 12,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Medium":
+			{
+				"ps_instructions": 486,
+				"vs_instructions": 158,
+				"num_samplers": 2,
+				"ps_texture_samples": 12,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Low":
+			{
+				"ps_instructions": 452,
+				"vs_instructions": 158,
+				"num_samplers": 2,
+				"ps_texture_samples": 12,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			}
+		},
+		"MI_Wall_AncientStone_Triplanar":
+		{
+			"High":
+			{
+				"ps_instructions": 512,
+				"vs_instructions": 147,
+				"num_samplers": 2,
+				"ps_texture_samples": 15,
+				"vs_texture_samples": 0,
+				"uv_scalars": 0,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Medium":
+			{
+				"ps_instructions": 480,
+				"vs_instructions": 147,
+				"num_samplers": 2,
+				"ps_texture_samples": 9,
+				"vs_texture_samples": 0,
+				"uv_scalars": 0,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Low":
+			{
+				"ps_instructions": 400,
+				"vs_instructions": 147,
+				"num_samplers": 2,
+				"ps_texture_samples": 7,
+				"vs_texture_samples": 0,
+				"uv_scalars": 0,
+				"interpolator_scalars": 0,
+				"errors": 0
+			}
+		},
+		"MI_Wall_AncientStone_NoTriplanar":
+		{
+			"High":
+			{
+				"ps_instructions": 468,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Medium":
+			{
+				"ps_instructions": 461,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Low":
+			{
+				"ps_instructions": 394,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			}
+		},
+		"MI_Wall_DarkBrick":
+		{
+			"High":
+			{
+				"ps_instructions": 468,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Medium":
+			{
+				"ps_instructions": 461,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Low":
+			{
+				"ps_instructions": 394,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			}
+		},
+		"MI_Roof_ClayTiles":
+		{
+			"High":
+			{
+				"ps_instructions": 468,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Medium":
+			{
+				"ps_instructions": 461,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Low":
+			{
+				"ps_instructions": 394,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			}
+		},
+		"MI_Wood_WeatheredTimber":
+		{
+			"High":
+			{
+				"ps_instructions": 468,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Medium":
+			{
+				"ps_instructions": 461,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Low":
+			{
+				"ps_instructions": 394,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			}
+		},
+		"MI_Stone_Steps":
+		{
+			"High":
+			{
+				"ps_instructions": 468,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Medium":
+			{
+				"ps_instructions": 461,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Low":
+			{
+				"ps_instructions": 394,
+				"vs_instructions": 153,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			}
+		},
+		"MI_Foliage_Fern":
+		{
+			"High":
+			{
+				"ps_instructions": 245,
+				"vs_instructions": 296,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Medium":
+			{
+				"ps_instructions": 245,
+				"vs_instructions": 296,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Low":
+			{
+				"ps_instructions": 245,
+				"vs_instructions": 296,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			}
+		},
+		"MI_Foliage_Shrub":
+		{
+			"High":
+			{
+				"ps_instructions": 245,
+				"vs_instructions": 296,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Medium":
+			{
+				"ps_instructions": 245,
+				"vs_instructions": 296,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			},
+			"Low":
+			{
+				"ps_instructions": 245,
+				"vs_instructions": 296,
+				"num_samplers": 2,
+				"ps_texture_samples": 4,
+				"vs_texture_samples": 3,
+				"uv_scalars": 2,
+				"interpolator_scalars": 0,
+				"errors": 0
+			}
+		}
+	},
+	"ab_deltas_high":
+	{
+		"Triplanar":
+		{
+			"delta_ps_instructions": 44,
+			"delta_ps_texture_samples": 11,
+			"delta_samplers": 0
+		},
+		"Ripples":
+		{
+			"delta_ps_instructions": 40,
+			"delta_ps_texture_samples": 0,
+			"delta_samplers": 0
+		}
+	},
+	"total_errors": 0,
+	"max_samplers": 2
+}
